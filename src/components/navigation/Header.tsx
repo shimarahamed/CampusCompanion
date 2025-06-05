@@ -15,13 +15,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Menu, CalendarDays, BookOpen, Megaphone, Bot, Mail, Settings, Users, GraduationCap, Briefcase, ChevronDown } from 'lucide-react';
+import { Menu, CalendarDays, BookOpen, Megaphone, Bot, Mail, Settings, Users, GraduationCap, Briefcase, ChevronDown, UserCircle } from 'lucide-react'; // Added UserCircle
 
 const mainNavLinks = [
   { href: '/calendar', label: 'Calendar', icon: CalendarDays },
   { href: '/courses', label: 'Courses', icon: BookOpen },
   { href: '/noticeboard', label: 'Noticeboard', icon: Megaphone },
   { href: '/ai-assistant', label: 'AI Assistant', icon: Bot },
+  { href: '/student/profile', label: 'My Profile', icon: UserCircle }, // New Profile Link
   { href: '/contact', label: 'Contact Us', icon: Mail },
 ];
 
@@ -42,7 +43,7 @@ export function Header() {
         href={link.href}
         label={link.label}
         icon={link.icon}
-        isActive={pathname === link.href || (link.href.startsWith('/admin') && pathname.startsWith('/admin'))}
+        isActive={pathname === link.href || (link.href.startsWith('/admin') && pathname.startsWith('/admin')) || (link.href === '/student/profile' && pathname === '/student/profile')}
         onClick={closeSheet}
       />
     ));
@@ -98,10 +99,10 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <div className="flex flex-col space-y-1 p-4">
-                <Link href="/" className="self-start mb-4">
+                <Link href="/" className="self-start mb-4" onClick={() => (document.querySelector('[data-radix-sheet-close]') as HTMLElement)?.click()}>
                   <Logo />
                 </Link>
-                {renderNavItems(mainNavLinks)}
+                {renderNavItems(mainNavLinks, () => (document.querySelector('[data-radix-sheet-close]') as HTMLElement)?.click())}
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                      <Button variant="ghost" className={cn(
@@ -120,7 +121,7 @@ export function Header() {
                   <DropdownMenuContent className="w-[calc(100vw-5rem)]" align="end">
                      <DropdownMenuLabel>Admin Panel</DropdownMenuLabel>
                      <DropdownMenuSeparator />
-                     {renderAdminDropdownItems()}
+                     {renderAdminDropdownItems(() => (document.querySelector('[data-radix-sheet-close]') as HTMLElement)?.click())}
                   </DropdownMenuContent>
                 </DropdownMenu>
               </div>

@@ -60,7 +60,7 @@ export function Noticeboard() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {mockNotices.sort((a,b) => b.date.getTime() - a.date.getTime()).map((notice) => (
-          <Card key={notice.id} className="flex flex-col_ hover:shadow-xl transition-shadow duration-300">
+          <Card key={notice.id} className="flex flex-col hover:shadow-xl transition-shadow duration-300">
             <CardHeader>
               <div className="flex justify-between items-start mb-2">
                 <CardTitle className="font-headline text-xl">{notice.title}</CardTitle>

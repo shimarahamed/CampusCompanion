@@ -9,8 +9,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
-import { Edit3, BookOpen, Users, Activity, Target, Award, MessageSquare, FileText } from 'lucide-react';
+import { Edit3, BookOpen, Users, Activity, Target, Award, MessageSquare, FileText, ArrowRight } from 'lucide-react';
 import { StudentProfileChart, type GradeTrend } from "./StudentProfileChart"; // We'll create this chart component
+import Link from "next/link";
 
 export interface StudentAcademicRecord {
   courseId: string;
@@ -166,7 +167,12 @@ export function StudentProfile() {
                 <StudentProfileChart data={student.gradeTrends} />
               </div>
               <div>
-                <h3 className="text-lg font-semibold mb-2">Course History</h3>
+                <div className="flex justify-between items-center mb-2">
+                    <h3 className="text-lg font-semibold">Course History</h3>
+                    <Button variant="link" asChild>
+                        <Link href="/student/my-courses">View All Enrolled Courses <ArrowRight className="ml-2 h-4 w-4"/></Link>
+                    </Button>
+                </div>
                 <Table>
                   <TableHeader>
                     <TableRow>

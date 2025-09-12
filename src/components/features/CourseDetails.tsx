@@ -95,8 +95,10 @@ export function CourseDetails({ course }: CourseDetailsProps) {
         )}
       </div>
        <CardFooter className="mt-8">
-            <Button className="w-full md:w-auto" size="lg">
-                Enroll in this Course
+            <Button className="w-full md:w-auto" size="lg" asChild>
+                <Link href="/student/my-courses">
+                    Enroll in this Course
+                </Link>
             </Button>
        </CardFooter>
     </div>

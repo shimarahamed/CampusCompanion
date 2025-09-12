@@ -15,15 +15,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Menu, CalendarDays, BookOpen, Megaphone, Bot, Mail, Settings, Users, GraduationCap, Briefcase, ChevronDown, UserCircle } from 'lucide-react'; // Added UserCircle
+import { Menu, CalendarDays, BookOpen, Megaphone, Bot, Mail, Settings, Users, GraduationCap, Briefcase, ChevronDown, UserCircle, Library } from 'lucide-react';
 
 const mainNavLinks = [
   { href: '/calendar', label: 'Calendar', icon: CalendarDays },
   { href: '/courses', label: 'Courses', icon: BookOpen },
+  { href: '/student/my-courses', label: 'My Courses', icon: Library },
   { href: '/noticeboard', label: 'Noticeboard', icon: Megaphone },
   { href: '/ai-assistant', label: 'AI Assistant', icon: Bot },
-  { href: '/student/profile', label: 'My Profile', icon: UserCircle }, // New Profile Link
-  { href: '/contact', label: 'Contact Us', icon: Mail },
+  { href: '/student/profile', label: 'My Profile', icon: UserCircle },
 ];
 
 const adminNavLinks = [
@@ -88,6 +88,12 @@ export function Header() {
               {renderAdminDropdownItems()}
             </DropdownMenuContent>
           </DropdownMenu>
+           <Button variant="ghost" asChild>
+                <Link href="/contact">
+                    <Mail className="h-4 w-4" />
+                    <span className='sr-only'>Contact Us</span>
+                </Link>
+            </Button>
         </nav>
         <div className="md:hidden">
           <Sheet>
@@ -124,6 +130,13 @@ export function Header() {
                      {renderAdminDropdownItems(() => (document.querySelector('[data-radix-sheet-close]') as HTMLElement)?.click())}
                   </DropdownMenuContent>
                 </DropdownMenu>
+                <div className='pt-2'>
+                    <Button variant="outline" className='w-full' asChild>
+                        <Link href="/contact" onClick={() => (document.querySelector('[data-radix-sheet-close]') as HTMLElement)?.click()}>
+                            Contact Us
+                        </Link>
+                    </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>

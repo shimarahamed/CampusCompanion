@@ -6,25 +6,25 @@ import { BookMarked, Edit2, Users, FileQuestion, ArrowRight } from "lucide-react
 const dashboardLinks = [
     {
         title: "Lesson Planning",
-        description: "Plan lessons and map them to the curriculum.",
+        description: "Plan lessons, attach resources, and map to curriculum standards.",
         href: "/teacher/lesson-planning",
         icon: BookMarked,
     },
     {
         title: "Assignment Management",
-        description: "Create, distribute, and grade assignments.",
+        description: "Create, distribute, grade assignments, and check for plagiarism.",
         href: "/teacher/assignments",
         icon: Edit2,
     },
     {
         title: "Manage Students & Groups",
-        description: "View student details and manage class groups.",
+        description: "View student analytics and organize class groups.",
         href: "/teacher/students",
         icon: Users,
     },
     {
         title: "Exam & Quiz Creator",
-        description: "Design and schedule exams and quizzes for your students.",
+        description: "Design exams using a question bank and view analytics.",
         href: "/teacher/exams",
         icon: FileQuestion,
     }

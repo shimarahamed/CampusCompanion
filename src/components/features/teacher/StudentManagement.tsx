@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, UserPlus, Trash2 } from "lucide-react";
+import { Users, UserPlus, Trash2, Bot } from "lucide-react";
 
 // Mock Data
 const mockStudents = [
@@ -71,7 +71,7 @@ export function StudentManagement() {
                     <TableCell>{student.grade}</TableCell>
                     <TableCell>{student.overallProgress}%</TableCell>
                     <TableCell>
-                      <Button variant="outline" size="sm">View Details</Button>
+                      <Button variant="outline" size="sm">View Analytics</Button>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -80,7 +80,10 @@ export function StudentManagement() {
           </TabsContent>
 
           <TabsContent value="groups" className="mt-4">
-            <div className="flex justify-end mb-4">
+            <div className="flex justify-end gap-2 mb-4">
+                <Button variant="outline">
+                    <Bot className="mr-2 h-4 w-4" /> Auto-generate Groups
+                </Button>
                 <Button><Users className="mr-2 h-4 w-4" /> Create New Group</Button>
             </div>
             <div className="space-y-4">

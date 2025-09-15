@@ -13,7 +13,7 @@ const portals = [
   {
     title: 'Teacher Portal',
     description: 'Manage lesson plans, assignments, and grades.',
-    href: '/teacher/lesson-planning',
+    href: '/teacher/dashboard',
     icon: Briefcase,
   },
   {

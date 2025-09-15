@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { CalendarDays, BookOpen, Megaphone, Bot, Mail, ArrowRight, UserCircle, Settings } from 'lucide-react';
+import { CalendarDays, BookOpen, Megaphone, Bot, ArrowRight, UserCircle, Shield, Briefcase, Users } from 'lucide-react';
 
 const features = [
   {
@@ -17,7 +17,7 @@ const features = [
     icon: BookOpen,
   },
   {
-    title: 'My Student Profile',
+    title: 'Student Portal',
     description: 'Access your grades, attendance, and academic progress.',
     href: '/student/profile',
     icon: UserCircle,
@@ -29,6 +29,18 @@ const features = [
     icon: Megaphone,
   },
   {
+    title: 'Teacher Portal',
+    description: 'Manage lesson plans, assignments, and student grades.',
+    href: '/teacher/lesson-planning',
+    icon: Briefcase,
+  },
+  {
+    title: 'Parent Portal',
+    description: 'View your child\'s progress and communicate with the school.',
+    href: '/parent/portal',
+    icon: Users,
+  },
+  {
     title: 'AI Assistant',
     description: 'Get help with platform features from our smart AI chatbot.',
     href: '/ai-assistant',
@@ -37,8 +49,8 @@ const features = [
   {
     title: 'Admin Dashboard',
     description: 'Manage students, teachers, and school operations.',
-    href: '/admin/students',
-    icon: Settings,
+    href: '/admin/dashboard',
+    icon: Shield,
   },
 ];
 
@@ -64,7 +76,7 @@ export default function Home() {
 
       <section className="w-full">
         <h2 className="text-3xl font-bold font-headline text-center mb-8">Quick Access</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature) => (
             <Card key={feature.title} className="flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <CardHeader className="flex flex-row items-start gap-4 pb-2">
@@ -72,7 +84,7 @@ export default function Home() {
                     <feature.icon className="h-8 w-8 text-primary" />
                 </div>
                 <div className='flex-1'>
-                    <CardTitle className="font-headline text-2xl">{feature.title}</CardTitle>
+                    <CardTitle className="font-headline text-xl">{feature.title}</CardTitle>
                 </div>
                 </CardHeader>
                 <CardContent className="flex-grow">

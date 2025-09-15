@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -7,28 +8,70 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Users, UserPlus, Trash2, Bot } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog"
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 // Mock Data
-const mockStudents = [
+const initialMockStudents = [
   { id: 'std1', name: 'Alice Johnson', grade: '10th', overallProgress: 85, avatarFallback: 'AJ' },
   { id: 'std2', name: 'Bob Smith', grade: '10th', overallProgress: 72, avatarFallback: 'BS' },
   { id: 'std3', name: 'Charlie Brown', grade: '10th', overallProgress: 91, avatarFallback: 'CB' },
 ];
 
-const mockGroups = [
+const initialMockGroups = [
   { 
     id: 'grp1', 
     name: 'Project Alpha', 
-    members: [mockStudents[0], mockStudents[1]]
+    members: [initialMockStudents[0], initialMockStudents[1]]
   },
   { 
     id: 'grp2', 
     name: 'Lab Group Beta', 
-    members: [mockStudents[2]]
+    members: [initialMockStudents[2]]
   },
 ];
 
 export function StudentManagement() {
+  const [students, setStudents] = useState(initialMockStudents);
+  const [groups, setGroups] = useState(initialMockGroups);
+  const [isAddStudentDialogOpen, setAddStudentDialogOpen] = useState(false);
+  const [newStudentName, setNewStudentName] = useState('');
+  const [newStudentGrade, setNewStudentGrade] = useState('');
+
+  const handleAddStudent = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newStudentName.trim() || !newStudentGrade.trim()) return;
+
+    const newStudent = {
+        id: `std${Date.now()}`,
+        name: newStudentName,
+        grade: newStudentGrade,
+        overallProgress: 0, // Default progress
+        avatarFallback: newStudentName.split(' ').map(n => n[0]).join('').toUpperCase(),
+    };
+
+    // Here you would typically call a server action or API endpoint
+    // await addStudentToDatabase(newStudent);
+
+    // For now, we just update the local state to simulate the change
+    setStudents(prevStudents => [...prevStudents, newStudent]);
+    
+    // Reset form and close dialog
+    setNewStudentName('');
+    setNewStudentGrade('');
+    setAddStudentDialogOpen(false);
+  }
+
   return (
     <Card className="shadow-xl">
       <CardHeader>
@@ -48,7 +91,37 @@ export function StudentManagement() {
 
           <TabsContent value="students" className="mt-4">
             <div className="flex justify-end mb-4">
-              <Button><UserPlus className="mr-2 h-4 w-4" /> Add Student</Button>
+              <Dialog open={isAddStudentDialogOpen} onOpenChange={setAddStudentDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button><UserPlus className="mr-2 h-4 w-4" /> Add Student</Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Add a New Student</DialogTitle>
+                    <DialogDescription>
+                      Enter the details for the new student. This will add them to your class roster.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <form onSubmit={handleAddStudent}>
+                    <div className="grid gap-4 py-4">
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="name" className="text-right">Name</Label>
+                        <Input id="name" value={newStudentName} onChange={(e) => setNewStudentName(e.target.value)} className="col-span-3" placeholder="e.g. Jane Doe" />
+                      </div>
+                      <div className="grid grid-cols-4 items-center gap-4">
+                        <Label htmlFor="grade" className="text-right">Grade</Label>
+                        <Input id="grade" value={newStudentGrade} onChange={(e) => setNewStudentGrade(e.target.value)} className="col-span-3" placeholder="e.g. 10th Grade" />
+                      </div>
+                    </div>
+                    <DialogFooter>
+                      <DialogClose asChild>
+                         <Button type="button" variant="outline">Cancel</Button>
+                      </DialogClose>
+                      <Button type="submit">Add Student</Button>
+                    </DialogFooter>
+                  </form>
+                </DialogContent>
+              </Dialog>
             </div>
             <Table>
               <TableHeader>
@@ -60,7 +133,7 @@ export function StudentManagement() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockStudents.map(student => (
+                {students.map(student => (
                   <TableRow key={student.id}>
                     <TableCell className="flex items-center gap-2">
                        <Avatar className="h-8 w-8">
@@ -87,7 +160,7 @@ export function StudentManagement() {
                 <Button><Users className="mr-2 h-4 w-4" /> Create New Group</Button>
             </div>
             <div className="space-y-4">
-                {mockGroups.map(group => (
+                {groups.map(group => (
                     <Card key={group.id}>
                         <CardHeader className="flex flex-row items-center justify-between">
                             <CardTitle className="text-lg">{group.name}</CardTitle>

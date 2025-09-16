@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from '@/hooks/use-toast';
 import { LogIn } from 'lucide-react';
+import { useUser } from '@/context/UserContext';
 
 export function LoginForm() {
   const [role, setRole] = useState('student');
@@ -17,30 +18,28 @@ export function LoginForm() {
   const [password, setPassword] = useState('');
   const router = useRouter();
   const { toast } = useToast();
+  const { login } = useUser();
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // In a real application, you would make an API call to authenticate the user.
-    // Here, we simulate it based on the email and role.
     console.log(`Attempting to log in as ${role} with email: ${email}`);
-    
-    // Simulate admin login
+
     if (email.toLowerCase() === 'admin@campus.edu' && password === 'admin123') {
+        login({ name: 'Admin User', role: 'admin', enrolledCourseIds: [] });
         toast({ title: "Success!", description: "Redirecting to Admin Dashboard..." });
         router.push('/admin/dashboard');
         return;
     }
 
-    // Simulate role-based redirection
     switch (role) {
       case 'student':
-        // Add any mock student credential check if needed
+        login({ name: 'Jane Doe', role: 'student', enrolledCourseIds: ['1', '3'] });
         toast({ title: "Success!", description: "Redirecting to Student Portal..." });
         router.push('/student/profile'); 
         break;
       case 'teacher':
-        // Add any mock teacher credential check if needed
+        login({ name: 'Dr. Turing', role: 'teacher', enrolledCourseIds: [] });
         toast({ title: "Success!", description: "Redirecting to Teacher Dashboard..." });
         router.push('/teacher/dashboard');
         break;
@@ -107,7 +106,7 @@ export function LoginForm() {
               Login
             </Button>
             <p className="text-xs text-muted-foreground mt-4">
-              Use <code className="bg-muted px-1 rounded-sm">admin@campus.edu</code> and password <code className="bg-muted px-1 rounded-sm">admin123</code> to access the Admin portal.
+              Use <code className="bg-muted px-1 rounded-sm">admin@campus.edu</code> and password <code className="bg-muted px-1 rounded-sm">admin123</code> to access the Admin portal. Any other credentials will work for student/teacher roles.
             </p>
           </CardFooter>
         </form>

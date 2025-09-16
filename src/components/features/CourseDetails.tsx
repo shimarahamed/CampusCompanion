@@ -1,13 +1,14 @@
 
-"use client"; // Accordion and potentially other interactive elements need client components
+"use client"; 
 
-import type { Course } from '@/components/features/CoursesList'; // Re-use the Course type
+import type { Course } from '@/components/features/CoursesList';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { User, Clock, Tag, BookOpen, Video, FileText, HelpCircle, Edit2, ChevronLeft } from 'lucide-react';
+import { User, Clock, Tag, BookOpen, Video, FileText, HelpCircle, Edit2, ChevronLeft, CheckCircle } from 'lucide-react';
+import { useUser } from '@/context/UserContext';
 
 interface CourseDetailsProps {
   course: Course;
@@ -24,22 +25,47 @@ const getLessonIcon = (type: string) => {
 };
 
 export function CourseDetails({ course }: CourseDetailsProps) {
+  const { user, enrollInCourse } = useUser();
+  const isEnrolled = user?.role === 'student' && user.enrolledCourseIds.includes(course.id);
+
+  const handleEnroll = () => {
+    if (user?.role === 'student') {
+        enrollInCourse(course.id);
+    }
+  }
+
   return (
     <div className="max-w-4xl mx-auto">
-      <Button variant="outline" asChild className="mb-6">
-        <Link href="/courses">
-          <ChevronLeft className="h-4 w-4 mr-2" />
-          Back to Courses
-        </Link>
-      </Button>
+      <div className="flex justify-between items-center mb-6">
+        <Button variant="outline" asChild>
+          <Link href="/courses">
+            <ChevronLeft className="h-4 w-4 mr-2" />
+            Back to Courses
+          </Link>
+        </Button>
+        {user?.role === 'student' && (
+           isEnrolled ? (
+                <Button asChild className="w-full md:w-auto" size="lg">
+                    <Link href="/student/my-courses">
+                        <CheckCircle className="mr-2 h-5 w-5"/> Go to Course
+                    </Link>
+                </Button>
+           ) : (
+                <Button className="w-full md:w-auto" size="lg" onClick={handleEnroll}>
+                    Enroll in this Course
+                </Button>
+           )
+        )}
+      </div>
+
 
       <Card className="overflow-hidden shadow-xl">
         <div className="relative h-64 w-full md:h-80">
           <Image
             src={course.imageUrl}
             alt={course.title}
-            layout="fill"
-            objectFit="cover"
+            fill
+            className="object-cover"
             data-ai-hint={course.imageHint}
           />
         </div>
@@ -94,13 +120,6 @@ export function CourseDetails({ course }: CourseDetailsProps) {
           <p className="text-muted-foreground">No course content available yet. Check back soon!</p>
         )}
       </div>
-       <CardFooter className="mt-8">
-            <Button className="w-full md:w-auto" size="lg" asChild>
-                <Link href="/student/my-courses">
-                    Enroll in this Course
-                </Link>
-            </Button>
-       </CardFooter>
     </div>
   );
 }

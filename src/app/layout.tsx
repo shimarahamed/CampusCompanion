@@ -1,12 +1,10 @@
-import type { Metadata } from 'next';
+
+"use client"; // Required for context provider
+
 import './globals.css';
 import { Header } from '@/components/navigation/Header';
 import { Toaster } from "@/components/ui/toaster";
-
-export const metadata: Metadata = {
-  title: 'Campus Companion',
-  description: 'Your all-in-one school management system.',
-};
+import { UserProvider } from '@/context/UserContext';
 
 export default function RootLayout({
   children,
@@ -22,11 +20,13 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen">
-        <Header />
-        <main className="flex-grow container mx-auto px-4 py-8">
-          {children}
-        </main>
-        <Toaster />
+        <UserProvider>
+          <Header />
+          <main className="flex-grow container mx-auto px-4 py-8">
+            {children}
+          </main>
+          <Toaster />
+        </UserProvider>
       </body>
     </html>
   );

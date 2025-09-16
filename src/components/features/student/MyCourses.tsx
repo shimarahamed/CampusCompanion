@@ -1,13 +1,15 @@
 
+"use client";
+
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { BookOpen, ArrowRight } from "lucide-react";
 import { mockCourses, type Course } from '@/components/features/CoursesList';
+import { useUser } from '@/context/UserContext';
+import { useMemo } from 'react';
 
-// Simulate enrolled courses - in a real app, this would come from user data
-const enrolledCourses = [mockCourses[0], mockCourses[2]];
 
 // Function to calculate mock progress
 const calculateProgress = (course: Course): number => {
@@ -19,6 +21,15 @@ const calculateProgress = (course: Course): number => {
 }
 
 export function MyCourses() {
+  const { user } = useUser();
+
+  const enrolledCourses = useMemo(() => {
+    if (user?.role === 'student') {
+        return mockCourses.filter(course => user.enrolledCourseIds.includes(course.id));
+    }
+    return [];
+  }, [user]);
+
   return (
     <div className="space-y-8">
        <div className="text-center">

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { GraduationCap, Briefcase, FileText, BarChart2, ArrowRight } from "lucide-react";
+import { GraduationCap, Briefcase, FileText, BarChart2, ArrowRight, Library } from "lucide-react";
 
 const dashboardLinks = [
     {
@@ -27,6 +27,12 @@ const dashboardLinks = [
         description: "Analyze teacher performance and student feedback.",
         href: "/admin/teacher-effectiveness",
         icon: BarChart2,
+    },
+    {
+        title: "Curriculum Management",
+        description: "Oversee and manage the school's curriculum and lesson plans.",
+        href: "/admin/curriculum",
+        icon: Library,
     }
 ];
 

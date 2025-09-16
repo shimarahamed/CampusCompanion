@@ -6,12 +6,12 @@ import { NavItem } from './NavItem';
 import { Logo } from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, CalendarDays, BookOpen, Megaphone, Bot, Mail, Home } from 'lucide-react';
+import { Menu, CalendarDays, BookOpen, Megaphone, Bot, Mail, Home, LogIn } from 'lucide-react';
 
 const mainNavLinks = [
   { href: '/', label: 'Home', icon: Home },
-  { href: '/calendar', label: 'Calendar', icon: CalendarDays },
   { href: '/courses', label: 'Courses', icon: BookOpen },
+  { href: '/calendar', label: 'Calendar', icon: CalendarDays },
   { href: '/noticeboard', label: 'Noticeboard', icon: Megaphone },
   { href: '/ai-assistant', label: 'AI Assistant', icon: Bot },
 ];
@@ -45,15 +45,23 @@ export function Header() {
             {renderNavItems(mainNavLinks, closeSheet)}
 
             {isMobile ? (
-                <div className='pt-2'>
+                <div className='pt-4 border-t mt-4'>
+                    <Button variant="default" className='w-full mb-2' asChild>
+                        <Link href="/login" onClick={closeSheet}><LogIn className="mr-2"/> Login</Link>
+                    </Button>
                     <Button variant="outline" className='w-full' asChild>
-                        <Link href="/contact" onClick={closeSheet}>Contact Us</Link>
+                        <Link href="/contact" onClick={closeSheet}><Mail className="mr-2"/> Contact Us</Link>
                     </Button>
                 </div>
             ) : (
-                <Button variant="ghost" asChild>
-                    <Link href="/contact"><Mail className="h-4 w-4" /><span className='sr-only'>Contact Us</span></Link>
-                </Button>
+                <>
+                  <Button variant="ghost" asChild>
+                      <Link href="/contact"><Mail className="h-4 w-4" /><span className='sr-only'>Contact Us</span></Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/login"><LogIn className="mr-2"/>Login</Link>
+                  </Button>
+                </>
             )}
         </>
     );
